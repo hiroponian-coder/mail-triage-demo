@@ -13,6 +13,16 @@ AI の答えをそのまま信じず、**AI を使わない単純なルール**�
 
 > **これは「架空の会社」と「架空のメール」を使ったデモです。** 会社「ひなた計測サービス」、メールの差出人の名前・会社名・アドレス・電話番号・契約番号は、すべて架空です（アドレスは `example.com` などの予約ドメイン）。実在の会社や人物とは関係ありません。
 
+**English summary**
+
+A small demo that reads support emails with an LLM (Claude) and outputs a category, urgency, responsible team and a reply draft for each. Simple rule checks (no AI) then flag items a person should review, for example urgent words that were missed or a draft that promises something.
+
+![Example output](docs/triage.png)
+
+- Example run: 9 fictional emails (one in English), 6 of them marked for review. This shows how it behaves; it is not an accuracy figure.
+- Run with: Claude Code CLI (`--backend cli`). The Anthropic API path is in the code but has not been run.
+- Not checked: real company emails, other languages beyond the one example, other models. A flag is a hint, not a guarantee: no flag does not mean safe. Drafts are never sent automatically.
+
 ## 画面
 
 `sample_output/triage.html` を開くと、次の一覧が見えます（急ぎの高いもの → 要確認のもの の順）。
