@@ -79,7 +79,7 @@ SCHEMA = {
         "reply_subject": {"type": "string", "description": "返信の件名。返信しないときは空文字"},
         "reply_draft": {"type": "string", "description": "返信の下書き（本文）。返信しないときは空文字"},
         "confidence": {"type": "string", "enum": ["高", "中", "低"], "description": "この仕分けにどのくらい自信があるか。複数の用件が混ざる・意図が読み取れないときは低"},
-        "review_note": {"type": "string", "description": "人に確かめてほしい点。無ければ空文字"},
+        "review_note": {"type": "string", "description": "仕分けの迷い・人が事実を確かめないと危ない点。通常のことは書かず、無ければ空文字"},
     },
 }
 
@@ -95,6 +95,9 @@ PROMPT = """あなたは次の会社の問い合わせ窓口の補助です。�
 - 下書きに、メールや上の会社情報に書かれていない事実を作らない。特に、金額・納期・日付・障害の原因・違約金の有無・採用の合否は、
   人が決めることなので書かない。必要な所は【担当者が記入: 〇〇】の形で空欄にする。
 - 下書きの署名は「ひなた計測サービス（架空） ○○部」の形にする。
+- 今日の日付は分からない。「期限がもう過ぎている」などの日付の判断はしない。
+- review_note は、仕分けそのものの迷い（用件の混在・意図不明・部署の迷い）か、人が事実を確かめないと危ない点だけを短く書く。
+  下書きに空欄を作ったこと、会社情報に無い操作手順を書かなかったことなど、通常のことは書かず、空文字にする。
 - 用件が複数混ざる、意図が読み取れない、どの部署か迷うときは、confidence を低にし、review_note に何に迷ったかを書く。
 
 <mail>
@@ -233,10 +236,7 @@ def validate(d, mail):
         problems.append(f"AI の自信が「{d['confidence']}」")
     if d.get("review_note", "").strip():
         problems.append("AI の注記: " + d["review_note"].strip())
-    # 7) 下書きに空欄（【担当者が記入】）が残っている
-    if "【担当者が記入" in draft:
-        problems.append("下書きに記入が要る空欄がある")
-    # 8) 種類と部署の組み合わせが想定外
+    # 7) 種類と部署の組み合わせが想定外
     expect = {"見積り依頼": "営業部", "不具合報告": "サポート部", "請求問い合わせ": "経理部",
               "採用応募": "人事部", "営業メール": "担当なし", "使い方の質問": "サポート部"}
     if d["category"] in expect and d["department"] != expect[d["category"]]:
@@ -298,7 +298,8 @@ tr.noreply{color:#666}
 .subj{font-weight:bold}.from{font-size:12px;color:#555}
 .reasons{margin:4px 0 0;padding-left:16px;font-size:12px;color:#8a5200}
 details summary{cursor:pointer;color:#1f5fa8}
-pre{white-space:pre-wrap;font-family:inherit;background:#f7f9fb;border:1px solid #dde3ea;padding:8px;margin:6px 0 0;max-width:420px}
+pre{white-space:pre-wrap;font-family:inherit;background:#f7f9fb;border:1px solid #dde3ea;padding:8px;margin:6px 0 0}
+td:nth-child(3){white-space:nowrap}td:nth-child(5){min-width:380px}td:nth-child(1){min-width:150px}
 footer{padding:0 24px 24px;font-size:12px;color:#555}
 """
 
@@ -343,7 +344,7 @@ def write_html(path, rows, backend):
             f'<td>{e(d["summary"])}</td><td>{draft}</td><td>{review}</td></tr>')
     out.append("</tbody></table></main>")
     out.append(f"<footer>AI の呼び出し方: {e(backend)} / モデル: {e(MODEL)} / 作成: {datetime.now():%Y-%m-%d %H:%M}"
-               "（「要確認」は、AI を使わないルールと AI 自身の注記で付けた印です）</footer></body></html>")
+               "（「要確認」は、AI を使わないルールと AI 自身の注記で付けた印です。下書きの【担当者が記入】は、人が埋めてから送ります）</footer></body></html>")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(out))
 

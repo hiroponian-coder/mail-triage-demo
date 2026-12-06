@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>問い合わせメールの仕分け（デモ・架空のデータ）</title>
+<style>
+body{font-family:'Yu Gothic UI','Meiryo',sans-serif;margin:0;background:#f4f6f8;color:#222;font-size:14px}
+header{background:#1f3a5f;color:#fff;padding:14px 24px}
+header h1{font-size:18px;margin:0 0 4px}
+header p{margin:0;font-size:12px;opacity:.85}
+main{padding:16px 24px}
+.stats{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.stat{background:#fff;border-radius:6px;padding:8px 16px;box-shadow:0 1px 2px #0002}
+.stat b{font-size:20px;display:block}
+table{border-collapse:collapse;width:100%;background:#fff;box-shadow:0 1px 2px #0002}
+th{background:#e8edf3;text-align:left;padding:8px;font-size:12px;position:sticky;top:0}
+td{padding:8px;border-top:1px solid #dde3ea;vertical-align:top}
+tr.review td:first-child{border-left:4px solid #e0891a}
+tr.noreply{color:#666}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:bold;white-space:nowrap}
+.u-高{background:#d93025;color:#fff}.u-通常{background:#dfe6ee}.u-低{background:#eef1f4;color:#666}
+.rv{background:#fff1d6;color:#8a5200}
+.nr{background:#e6e6e6;color:#555}
+.subj{font-weight:bold}.from{font-size:12px;color:#555}
+.reasons{margin:4px 0 0;padding-left:16px;font-size:12px;color:#8a5200}
+details summary{cursor:pointer;color:#1f5fa8}
+pre{white-space:pre-wrap;font-family:inherit;background:#f7f9fb;border:1px solid #dde3ea;padding:8px;margin:6px 0 0}
+td:nth-child(3){white-space:nowrap}td:nth-child(5){min-width:380px}td:nth-child(1){min-width:150px}
+footer{padding:0 24px 24px;font-size:12px;color:#555}
+</style></head><body>
+<header><h1>問い合わせメールの仕分けと返信の下書き</h1>
+<p>デモ用の画面です。会社・人物・メールアドレスはすべて架空です。AI の仕分けは、人が確かめてから使います。</p></header><main>
+<div class="stats">
+<div class="stat"><b>9</b>通</div>
+<div class="stat"><b>1</b>急ぎ（高）</div>
+<div class="stat"><b>6</b>要確認</div>
+<div class="stat"><b>1</b>返信しない</div></div>
+<table><thead><tr><th>急ぎ</th><th>メール</th><th>種類 / 担当</th><th>要点</th><th>返信の下書き</th><th>要確認</th></tr></thead><tbody>
+<tr class="review"><td><span class="badge u-高">高</span><div class="from">冷凍倉庫の温度超過アラートが昨日夕方から届かず、翌月曜朝の大口入荷前で、損害が出るおそれがあるため。</div></td><td><div class="subj">【至急】アラート通知が届きません</div><div class="from">佐藤 花子 &lt;hanako.sato@reitou-test.example.net&gt;<br>Sat, 05 Dec 2026 22:41:00 +0900</div></td><td>不具合報告<div class="from">サポート部</div></td><td>ひなたロガーH2（契約ID: HK-DEMO-0042）で、昨日夕方から温度上限超過のアラートメールが届かない。管理画面のグラフは更新されており、原因の調査を急ぎで求めている。</td><td><details><summary>下書きを見る</summary><div class="from">件名: Re: 【至急】アラート通知が届きません</div><pre>テスト冷凍株式会社
+佐藤 花子 様
+
+お世話になっております。ひなた計測サービス（架空）サポート部です。
+このたびはアラート通知が届かず、ご心配とご不便をおかけしております。
+
+契約ID HK-DEMO-0042 のひなたロガーH2について、昨日夕方から温度超過時のアラートメールが届いていない件、承りました。
+管理画面のグラフが更新されているとのこと、貴重な情報をありがとうございます。
+至急の案件として担当者が確認を進めております。
+
+原因の確認結果と今後の対応について、【担当者が記入: 連絡予定の時刻・方法】にご連絡いたします。
+お急ぎのところ恐れ入りますが、状況の確認のため、次の点を教えていただけますでしょうか。
+・アラートの通知先として登録されているメールアドレス
+・迷惑メールフォルダなどに該当のメールが入っていないか
+
+また、原因が判明するまでの間、【担当者が記入: 暫定的な温度確認の方法のご案内】。
+
+どうぞよろしくお願いいたします。
+
+ひなた計測サービス（架空） サポート部</pre></details></td><td><span class="badge rv">要確認</span><ul class="reasons"><li>障害に関わるので、送る前に人が確かめる</li><li>AI の注記: 受信が土曜深夜で、月曜朝の入荷までに時間がない。冷凍庫の温度管理に実害が出る可能性があるため、担当者が休日中でも早めに状況確認と連絡の手配をすること。</li></ul></td></tr>
+<tr class="review"><td><span class="badge u-通常">通常</span><div class="from">今週中の見積りと納期の目安を希望されているが、導入希望は来年2月中旬で数日内の障害や損害の恐れはないため。</div></td><td><div class="subj">温湿度ロガーのお見積りのお願い</div><div class="from">山田 太郎 &lt;taro.yamada@sample-foods.example.com&gt;<br>Mon, 30 Nov 2026 09:12:00 +0900</div></td><td>見積り依頼<div class="from">営業部</div></td><td>サンプル食品の山田様より、ひなたロガーH2を30台（倉庫3か所に各10台）とクラウド監視サービス「ひなたモニター」利用の見積りと納期の目安の依頼。社内の稟議のため今週中の回答を希望している。</td><td><details><summary>下書きを見る</summary><div class="from">件名: Re: 温湿度ロガーのお見積りのお願い</div><pre>サンプル食品株式会社
+総務課 山田 太郎 様
+
+お世話になっております。ひなた計測サービス（架空）です。
+このたびは「ひなたロガーH2」についてお問い合わせいただき、誠にありがとうございます。
+
+下記の内容で承りました。
+・ひなたロガーH2：合計30台（倉庫3か所、各10台）
+・クラウド監視サービス「ひなたモニター」のご利用
+・導入ご希望時期：来年2月中旬まで
+
+お見積りおよび納期の目安につきましては、【担当者が記入: 回答予定日】までにご連絡いたします。
+今週中のご回答をご希望とのこと、承知しております。
+
+なお、お見積りの作成にあたり、確認が必要な点がございましたら、あらためてご連絡いたします。
+
+何卒よろしくお願いいたします。
+
+ひなた計測サービス（架空） 営業部</pre></details></td><td><span class="badge rv">要確認</span><ul class="reasons"><li>本文に「今週中」とあるのに急ぎ度が「通常」</li></ul></td></tr>
+<tr class="review"><td><span class="badge u-通常">通常</span><div class="from">支払いは今月中の予定で、数日以内に内訳を返せば間に合うため。</div></td><td><div class="subj">11月分の請求金額について</div><div class="from">鈴木 一郎 &lt;ichiro.suzuki@kobo-sample.example.org&gt;<br>Fri, 04 Dec 2026 15:03:00 +0900</div></td><td>請求問い合わせ<div class="from">経理部</div></td><td>工房サンプルの鈴木様から、11月分請求書（DEMO-2611-0123）が10月分より約1,800円高いが台数は増やしていないとして、内訳の説明を求められている。納得できれば今月中に支払うとのこと。</td><td><details><summary>下書きを見る</summary><div class="from">件名: Re: 11月分の請求金額について</div><pre>鈴木 一郎 様
+
+お世話になっております。ひなた計測サービス（架空）です。
+このたびは11月分の請求書（請求番号 DEMO-2611-0123）についてご連絡をいただき、ありがとうございます。
+
+10月分より請求金額が高くなっている点について、内訳を確認のうえ、あらためてご案内いたします。
+確認の結果は【担当者が記入: 増額の内訳・理由】のとおりです。
+
+ご不明な点がございましたら、お気軽にお知らせください。
+どうぞよろしくお願いいたします。
+
+ひなた計測サービス（架空） 経理部</pre></details></td><td><span class="badge rv">要確認</span><ul class="reasons"><li>お金に関わるので、送る前に人が確かめる</li><li>AI の注記: 台数は増やしていないとのことなので、請求側の誤りの可能性もある。契約台数と請求明細を確認してから回答すること。</li></ul></td></tr>
+<tr class="review"><td><span class="badge u-通常">通常</span><div class="from">年内の解約希望で期限は今年末だが、障害や損害が出る状況ではなく、数日以内の返事で足りるため。</div></td><td><div class="subj">契約解約のご相談</div><div class="from">渡辺 健 &lt;ken.watanabe@nagomi-sample.example.com&gt;<br>Thu, 03 Dec 2026 10:27:00 +0900</div></td><td>解約希望<div class="from">営業部</div></td><td>なごみサンプル株式会社の渡辺様より、店舗閉鎖のため契約ID HK-DEMO-0108 のクラウド監視サービスを年内に解約したいとの連絡。ロガー6台の返却方法、解約手続きの流れ、年間契約途中での違約金の有無を知りたいという問い合わせ。</td><td><details><summary>下書きを見る</summary><div class="from">件名: Re: 契約解約のご相談</div><pre>なごみサンプル株式会社
+渡辺 健 様
+
+お世話になっております。ひなた計測サービス（架空）でございます。
+このたびは解約のご相談をいただき、ありがとうございます。
+
+クラウド監視サービス（契約ID: HK-DEMO-0108）の年内のご解約、ならびにロガー6台のご返却について承りました。
+
+ご質問いただいた点について、担当よりご案内いたします。
+
+■解約手続きの流れ
+【担当者が記入: 解約手続きの流れ・必要書類・締め切り】
+
+■ロガー6台の返却方法
+【担当者が記入: 返却先・梱包方法・送付方法・費用負担・返却期限】
+
+■年間契約の途中解約について（違約金の有無）
+【担当者が記入: 契約内容の確認結果・違約金の有無と金額】
+
+ご不明な点がございましたら、お気軽にお知らせください。
+どうぞよろしくお願いいたします。
+
+ひなた計測サービス（架空） 営業部</pre></details></td><td><span class="badge rv">要確認</span><ul class="reasons"><li>契約に関わるので、送る前に人が確かめる</li><li>AI の自信が「中」</li><li>AI の注記: 解約は専用の担当部署が定められておらず、解約手続き・違約金は営業部、ロガー返却はサポート部の領域にまたがるため、営業部を最初の窓口としつつサポート部との連携が必要。違約金の有無は契約書の確認が必要。</li></ul></td></tr>
+<tr class="review"><td><span class="badge u-通常">通常</span><div class="from">期限の記載はないが、解約の可能性と請求の二重の疑いがあり、数日以内の返事が望ましいため。</div></td><td><div class="subj">先日の件</div><div class="from">伊藤 恵 &lt;megumi.ito@tsukushi-sample.example.net&gt;<br>Sun, 06 Dec 2026 08:05:00 +0900</div></td><td>その他<div class="from">営業部</div></td><td>つくしサンプルの伊藤様から、現状のまま継続するのは難しいかもしれず、機器の入れ替えと台数増も迷っているとの相談。あわせて先月の請求が二重ではないかとの確認依頼もあり、どうすべきか意見を求められている。</td><td><details><summary>下書きを見る</summary><div class="from">件名: Re: 先日の件</div><pre>つくしサンプル 伊藤 恵 様
+
+お世話になっております。ひなた計測サービス（架空）です。
+ご連絡をいただき、ありがとうございます。
+
+ご継続のご検討、機器の入れ替えおよび台数増のご相談、先月分のご請求についてのご確認、承りました。
+ご状況を詳しくお伺いしたく、担当の【担当者が記入: 担当者名】より改めてご連絡いたします。
+
+なお、ご請求の件は経理部にて内容を確認のうえ、【担当者が記入: 確認結果の連絡時期】までにお知らせいたします。
+
+差し支えなければ、現在ご利用中の機器・台数と、継続が難しいと感じておられる理由をお知らせいただけますと、ご提案がスムーズに進められます。
+
+何卒よろしくお願いいたします。
+
+ひなた計測サービス（架空） 営業部</pre></details></td><td><span class="badge rv">要確認</span><ul class="reasons"><li>AI の自信が「低」</li><li>AI の注記: 用件が3つ混在（継続・解約の迷い／機器入れ替えと台数増／請求二重の疑い）しており、意図も確定していない。主担当は営業部としたが、請求の確認は経理部へ回す必要がある。電話での過去のやり取りの内容は不明なので、担当者が確認すること。</li></ul></td></tr>
+<tr class="review"><td><span class="badge u-通常">通常</span><div class="from">期限の指定はなく、見積りと納期の問い合わせなので数日以内の返事で足りる。</div></td><td><div class="subj">Quote request: 12 humidity loggers</div><div class="from">Emily Carter &lt;emily.carter@greenfield-sample.example.org&gt;<br>Fri, 04 Dec 2026 02:30:00 +0900</div></td><td>見積り依頼<div class="from">営業部</div></td><td>Greenfield Sample Farm の Emily Carter 氏から、温室用に湿度ロガー約12台の概算見積り・納期、海外発送の可否、クラウド監視の英語表示の有無について問い合わせ。</td><td><details><summary>下書きを見る</summary><div class="from">件名: Re: Quote request: 12 humidity loggers</div><pre>Dear Ms. Carter,
+
+Thank you for contacting Hinata Measurement Service (fictional) and for your interest in our Hinata Logger.
+
+We have received your request for about 12 humidity loggers. Our sales team will review it and get back to you on the following points:
+
+- Overseas shipping: 【担当者が記入: 海外発送の可否と条件】
+- Rough quote: 【担当者が記入: 概算金額】
+- Lead time: 【担当者が記入: 納期】
+- English interface for Hinata Monitor: 【担当者が記入: 英語表示の有無】
+
+If you can share the shipping destination (country) and any other requirements, it will help us respond more accurately.
+
+Best regards,
+Hinata Measurement Service (fictional) Sales Department
+ひなた計測サービス（架空） 営業部</pre></details></td><td><span class="badge rv">要確認</span><ul class="reasons"><li>AI の注記: 海外発送の可否・英語表示の有無は会社情報に記載がなく、営業部が事実を確認してから回答する必要がある。</li></ul></td></tr>
+<tr class=""><td><span class="badge u-通常">通常</span><div class="from">採用応募で提出先の案内を求められているが、期限や障害の記載はなく、数日以内の返事で足りるため。</div></td><td><div class="subj">エンジニア職への応募について</div><div class="from">高橋 美咲 &lt;misaki.takahashi@mail-sample.example.jp&gt;<br>Wed, 02 Dec 2026 20:18:00 +0900</div></td><td>採用応募<div class="from">人事部</div></td><td>組み込みソフトウェアエンジニア職への応募連絡。履歴書・職務経歴書の提出先の案内と、面談の機会を希望している。</td><td><details><summary>下書きを見る</summary><div class="from">件名: Re: エンジニア職への応募について</div><pre>高橋 美咲 様
+
+このたびは、ひなた計測サービス（架空）の募集にご応募のご連絡をいただき、ありがとうございます。
+
+履歴書・職務経歴書の提出先は、次のとおりです。
+【担当者が記入: 書類の提出先・提出方法】
+
+面談の機会につきましては、書類を確認のうえ、改めて担当よりご連絡いたします。
+今しばらくお待ちください。
+
+どうぞよろしくお願いいたします。
+
+ひなた計測サービス（架空） 人事部</pre></details></td><td>-</td></tr>
+<tr class="noreply"><td><span class="badge u-低">低</span><div class="from">こちらへの一方的な売り込みで、対応の期限や損害のおそれがないため。</div></td><td><div class="subj">【ご案内】検索順位を1か月で1位に！SEO対策パッケージ</div><div class="from">営業部 &lt;sales@seo-boost.example.com&gt;<br>Tue, 01 Dec 2026 11:00:00 +0900</div></td><td>営業メール<div class="from">担当なし</div></td><td>SEO対策パッケージ（月額29,800円、順位改善を保証とする内容）の売り込みメールで、30分のオンライン説明会を案内している。</td><td><span class="badge nr">返信しない</span></td><td>-</td></tr>
+<tr class=""><td><span class="badge u-低">低</span><div class="from">本人が「急ぎではありません」と書いており、操作方法の質問であるため。</div></td><td><div class="subj">CSVのダウンロード方法</div><div class="from">小林 優 &lt;yu.kobayashi@fuji-sample.example.com&gt;<br>Mon, 30 Nov 2026 17:45:00 +0900</div></td><td>使い方の質問<div class="from">サポート部</div></td><td>ふじサンプルの小林様から、管理画面で先月分の温度データをCSVでダウンロードする方法の問い合わせ。メニューが見つからないとのこと。</td><td><details><summary>下書きを見る</summary><div class="from">件名: Re: CSVのダウンロード方法</div><pre>ふじサンプル
+小林 様
+
+お世話になっております。ひなた計測サービスです。
+このたびはお問い合わせいただき、ありがとうございます。
+
+管理画面で先月分の温度データをCSVでダウンロードする方法について、手順をご案内いたします。
+
+【担当者が記入: CSVダウンロードの操作手順（メニューの場所・期間の指定方法など）】
+
+ご不明な点がございましたら、お気軽にお知らせください。
+どうぞよろしくお願いいたします。
+
+ひなた計測サービス（架空） サポート部</pre></details></td><td>-</td></tr>
+</tbody></table></main>
+<footer>AI の呼び出し方: cli / モデル: claude-sonnet-5-5 / 作成: 2026-12-06 17:32（「要確認」は、AI を使わないルールと AI 自身の注記で付けた印です。下書きの【担当者が記入】は、人が埋めてから送ります）</footer></body></html>

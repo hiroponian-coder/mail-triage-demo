@@ -1,0 +1,3 @@
+# mail_triage.py 本体は標準ライブラリだけで動きます（追加のインストールは不要）。
+# 次は README 用のスクリーンショット（shot.py）を撮るときだけ必要:
+#   pip install playwright  （ブラウザは Edge が入っていれば、そのヘッドレスを使います）
