@@ -1,0 +1,10 @@
+# 秘密・環境
+.env
+*.key
+# Python
+__pycache__/
+*.pyc
+.venv/
+# 手元で試した結果（デモの出力は sample_output/ だけ置く）
+output/
+inbox/

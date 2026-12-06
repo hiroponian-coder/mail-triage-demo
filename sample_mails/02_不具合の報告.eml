@@ -1,0 +1,18 @@
+From: 佐藤 花子 <hanako.sato@reitou-test.example.net>
+To: info@hinata-keisoku.example.com
+Subject: 【至急】アラート通知が届きません
+Date: Sat, 05 Dec 2026 22:41:00 +0900
+Message-ID: <m02@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+ひなた計測サービス サポート担当 様
+
+冷凍倉庫でひなたロガーH2を使っています（契約ID: HK-DEMO-0042）。
+昨日の夕方から、温度が上限を超えてもアラートのメールが一通も届いていません。
+管理画面ではグラフは更新されているので、ロガー自体は動いているようです。
+明日の月曜朝には大口の入荷があり、冷凍庫の温度管理が止まると大きな損害になります。
+できるだけ早く原因を教えてください。
+
+テスト冷凍株式会社 佐藤
